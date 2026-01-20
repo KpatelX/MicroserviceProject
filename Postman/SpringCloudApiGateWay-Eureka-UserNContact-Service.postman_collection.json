@@ -1,0 +1,50 @@
+{
+	"info": {
+		"_postman_id": "6ba6a831-088d-48b7-ae44-2b8965bf0fff",
+		"name": "SpringCloudApiGateWay-Eureka-UserNContact-Service",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "19481023",
+		"_collection_link": "https://kartik-3206.postman.co/workspace/kartik-Workspace~b3370fb9-7e80-4c5c-8426-b912a9e3f13b/collection/19481023-6ba6a831-088d-48b7-ae44-2b8965bf0fff?action=share&source=collection_link&creator=19481023"
+	},
+	"item": [
+		{
+			"name": "Getting Eureka server",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8083/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8083",
+					"path": [
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User n contact",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8084/user/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8084",
+					"path": [
+						"user",
+						"1"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

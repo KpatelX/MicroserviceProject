@@ -1,0 +1,61 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: Spring-Cloud-Api-GateWay
+  cloud:
+    gateway:
+      mvc:
+        routes:
+          - id: User-Client-Service
+            uri: lb://User-Client-Service
+            predicates:
+              - Path=/user/**
+          - id: Contact-Client-Service
+            uri: lb://Contact-Client-Service
+            predicates:
+              - Path=/contact/**
+    config:
+      import-check:
+        enabled: false
+
+logging:
+  level:
+    # Core Gateway debugging
+    org.springframework.cloud.gateway: TRACE
+    org.springframework.cloud.gateway.mvc: TRACE
+    org.springframework.cloud.gateway.route.RouteDefinitionLocator: TRACE
+    org.springframework.cloud.gateway.handler.RoutePredicateHandlerMapping: TRACE
+
+    # Eureka service discovery
+    com.netflix: DEBUG
+    com.netflix.discovery: DEBUG
+    org.springframework.cloud.netflix: DEBUG
+
+    # Load balancer & service discovery
+    org.springframework.cloud.loadbalancer: DEBUG
+    org.springframework.cloud.client: DEBUG
+
+    # Reactor Netty (HTTP wiretap - shows actual requests/responses)
+    #    reactor.netty: DEBUG
+    #    reactor.netty.http.client: DEBUG
+    #    reactor.netty.channel.FluxReceive: DEBUG
+
+    # Wiretap (raw HTTP traffic)
+    #    org.springframework.cloud.gateway.httpclient: DEBUG
+    #    org.springframework.cloud.gateway.httpserver: DEBUG
+
+    # Bootstrap & startup
+#    org.springframework.boot: DEBUG
+#    org.springframework.context: DEBUG
+
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8083/eureka/
+  instance:
+    hostname: localhost
